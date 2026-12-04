@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Newer Home Assistant base image.
+
 ## 1.0.1
 
 - **A bigger map:** it now takes the full width of the page and more of its height.
