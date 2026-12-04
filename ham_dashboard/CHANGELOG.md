@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.1
+
+Maintenance: nothing changes in normal use.
+
+- The Home Assistant base image (Alpine 3.24) is updated to its latest build,
+  with the newest Alpine security fixes.
+
 ## 1.8.0
 
 **Model refinement**, from replaying a month of the accuracy log (2,758 checks,
