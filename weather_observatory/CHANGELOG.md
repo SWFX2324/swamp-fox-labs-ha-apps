@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Newer Home Assistant base image.
+
 ## 1.0.0
 
 First release as a Home Assistant app. It replaces the Weather Observatory Lovelace

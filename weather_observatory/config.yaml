@@ -1,5 +1,5 @@
 name: Weather Observatory
-version: "1.0.0"
+version: "1.0.1"
 slug: weather_observatory
 description: Your Home Assistant weather with hourly and daily charts, animated radar, NWS alerts, a nearby station, air quality and the sun
 url: https://github.com/SWFX2324/swamp-fox-labs-ha-apps/tree/main/weather_observatory
