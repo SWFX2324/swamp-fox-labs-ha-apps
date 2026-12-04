@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.9
+
+- Newer Home Assistant base image.
+
 ## 1.0.8
 
 - **A NAS that goes quiet says what to do.** When the Synology NAS stops reporting
