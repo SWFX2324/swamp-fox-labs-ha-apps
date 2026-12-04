@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.9
+
+- Newer Home Assistant base image.
+
 ## 1.0.8
 
 - **The app's own icon** in the page header and the browser tab, in place of the
