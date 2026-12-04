@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- Newer Home Assistant base image.
+
 ## 1.4.0
 
 - **Reset map** button next to Scan map (an arrow icon on a phone). It clears the
