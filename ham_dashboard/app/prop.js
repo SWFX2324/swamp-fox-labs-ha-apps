@@ -89,9 +89,16 @@ function geomagLat(p) {
 const sunAltAt = (p, t) => HamCore.sunAltitude(HamCore.sunPosition(new Date(t)), p.lat, p.lon);
 
 // foF2 (MHz). Noon values flatten out at high sunspot numbers (about 11 MHz at
-// SSN 100, 14 at 200). The F2 layer lags the sun by about an hour and is lit
-// from below the horizon, so the sun's height is taken an hour earlier and
-// raised by 10°. High geomagnetic latitudes run lower.
+// SSN 100, 14 at 200). The F2 layer is lit from below the horizon, so the
+// sun's height is raised by 10°. It builds up quickly after sunrise but decays
+// slowly after sunset, so in the evening the sun's height is taken an hour
+// earlier. Daytime values depend only weakly on how high the sun gets: in
+// winter the low midday sun still gives a strong F2 layer (the winter anomaly).
+// High geomagnetic latitudes run lower.
+//
+// The fast rise and the weaker sun dependence (1.8.0) came from replaying a
+// month of the accuracy log: the model had been missing 10-15 m openings in
+// the morning and at midday through November.
 //
 // At low sunspot numbers the formula ran about 25% below live ionosondes
 // (late 2026, SSN 33–48, day and night alike), so it's lifted there. From SSN
@@ -101,12 +108,12 @@ const lowSsnLift = s => 1 + 0.25 * Math.min(1, Math.max(0, (100 - s) / 50));
 function modelFoF2(p, t, ssn) {
   const s = Math.min(Math.max(ssn, 0), 250);
   const day = 5 + 0.07 * s - 0.00012 * s * s;
-  const sunNow = sunAltAt(p, t - HOUR);
+  const sunNow = Math.max(sunAltAt(p, t - HOUR), sunAltAt(p, t));
   // At night foF2 keeps falling until dawn, by about 20% once the sun is far down.
   const night = (2.4 + 0.024 * s) * (1 - 0.2 * Math.min(1, Math.max(0, (-sunNow - 18) / 40)));
   const alt = sunNow + 10;
   const x = Math.max(0, Math.sin(Math.min(alt, 90) * RAD));
-  let fo = (night + (day - night) * Math.pow(x, 0.6)) * lowSsnLift(s);
+  let fo = (night + (day - night) * Math.pow(x, 0.4)) * lowSsnLift(s);
   const ml = Math.abs(geomagLat(p));
   if (ml > 60) fo *= 0.8;
   else if (ml > 50) fo *= 0.9;

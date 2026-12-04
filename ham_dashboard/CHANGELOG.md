@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.8.0
+
+**Model refinement**, from replaying a month of the accuracy log (2,758 checks,
+November into December) path by path through the model.
+
+- **Faster F2 rise after sunrise.** The model held the F2 layer an hour behind
+  the sun in the morning as well as the evening. In reality it builds up quickly
+  after sunrise and only decays slowly after sunset, so the hour's lag now
+  applies in the evening only. Morning openings toward the east were the main
+  misses: replaying November, the model rated 15 m paths heard between 4 and
+  8 am (local sun time) fair or good 43% of the time; it now rates 82%, and
+  12 m goes from 24% to 65%.
+- **Daytime depends less on how high the sun gets.** In winter the midday sun
+  is low but the F2 layer stays strong (the winter anomaly), and the model ran
+  low on 10 m and 12 m at midday. Daytime foF2 now follows the sun's height
+  more gently.
+- Overall, the replay rates 87% of real long-distance paths fair or good, up
+  from 83% for 1.7.0 (85% against 80% in the coldest weeks). Nights are
+  unchanged, and the model calls dead bands open no more often than before.
+- **20 m at night is still the weak spot.** Raising the night F2 layer made the
+  live ionosonde anchor pull daytime values down, which cost more than it
+  gained, so that needs a different approach later.
+- **The accuracy log records the station's grid square**, so checks from a new
+  location can be told apart, and marks this model as model 3. The Model check
+  note compares the current model with the previous one.
+
 ## 1.7.2
 
 - **Topographic background.** A faint contour-line texture now sits behind every

@@ -58,6 +58,23 @@ test('foF2 model: day above night, more sunspots means higher', () => {
   near(P.modelFoF2(QTH, noon, 100), 10.5, 1.5, 'midlatitude noon at SSN 100');
 });
 
+test('foF2 rises fast after sunrise and decays slowly after sunset', () => {
+  // An hour after sunrise the layer is already built up, more than an hour
+  // after sunset (1.7 had them the other way round, lagging the sun at dawn).
+  const day0 = Date.parse('2026-12-03T00:00:00Z');
+  let rise = null, set = null;
+  for (let t = day0; t < day0 + 86400000; t += 60000) {
+    const a = H.sunAltitude(H.sunPosition(new Date(t)), QTH.lat, QTH.lon), b = H.sunAltitude(H.sunPosition(new Date(t + 60000)), QTH.lat, QTH.lon);
+    if (a < 0 && b >= 0) rise = t;
+    if (a >= 0 && b < 0) set = t;
+  }
+  const at = t => P.modelFoF2(QTH, t, 60);
+  const night = at(rise - 5 * 3600000);
+  assert.ok(at(rise + 3600000) > night * 2, 'up quickly after sunrise');
+  assert.ok(at(rise + 3600000) > at(set + 3600000) * 1.05, 'rises faster than it decays');
+  assert.ok(at(set + 3600000) > night * 1.4, 'still high an hour after sunset');
+});
+
 test('foF2 model matches late-2026 ionosondes at low sunspot numbers', () => {
   // Measured at SSN 48 on 2026-11-04: Idaho 8.19 MHz at 18:30 UTC (local
   // morning), Rome 4.25 MHz at 18:30 UTC (evening). The model used to run

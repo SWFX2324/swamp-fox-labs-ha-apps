@@ -21,8 +21,9 @@ const NEAR_KM = 800;
 const DX_KM = 2000;
 const SAMPLE_PER_BAND = 25;
 // Which model rated the record: 1 up to 1.6.x, 2 from 1.7.0 (MUF lifted at low
-// sunspot numbers, ratings measured against the operational MUF).
-const MODEL = 2;
+// sunspot numbers, ratings measured against the operational MUF), 3 from 1.8.0
+// (faster F2 rise after sunrise, weaker dependence on the sun's height).
+const MODEL = 3;
 const HF_EDGES = [
   ['160m', 1800, 2000], ['80m', 3500, 4000], ['60m', 5330, 5410], ['40m', 7000, 7300], ['30m', 10100, 10150],
   ['20m', 14000, 14350], ['17m', 18068, 18168], ['15m', 21000, 21450], ['12m', 24890, 24990], ['10m', 28000, 29700],
@@ -61,7 +62,7 @@ function check(reports, pos, inputs, targets, now = Date.now()) {
     for (const t of targets) beacons[rate(pos, t, band)]++;
     bands[band] = { monitors: b.monitors.size, paths: b.paths.size, heard, beacons, sample: sample.map(p => p.grids) };
   }
-  return { t: new Date(now).toISOString(), model: MODEL, ssn: Math.round(inputs.ssn), kp: inputs.kp, bands };
+  return { t: new Date(now).toISOString(), model: MODEL, qth: HamCore.latLonToGrid(pos.lat, pos.lon).slice(0, 4), ssn: Math.round(inputs.ssn), kp: inputs.kp, bands };
 }
 
 // Totals over records newer than sinceMs: how often real long-distance paths
@@ -110,7 +111,8 @@ class AccuracyLog {
   }
 }
 
-// Records from the model now in use (records from before 1.7.0 have no model).
-const isCurrent = r => (r.model || 1) === MODEL;
+// Which model rated a record (records from before 1.7.0 have no model).
+const modelOf = r => r.model || 1;
+const isCurrent = r => modelOf(r) === MODEL;
 
-module.exports = { check, summarize, isCurrent, AccuracyLog, DX_KM, MODEL };
+module.exports = { check, summarize, modelOf, isCurrent, AccuracyLog, DX_KM, MODEL };

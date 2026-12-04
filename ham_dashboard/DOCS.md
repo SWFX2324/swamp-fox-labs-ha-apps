@@ -204,7 +204,8 @@ A simplified model in the spirit of ITU-R P.533, not VOACAP:
    longer paths.
 2. foF2 at each control point comes from a small model driven by the sunspot number
    (from today's solar flux) and the sun's height there, checked against real
-   ionosonde readings at today's low sunspot numbers, and **anchored to live
+   ionosonde readings at today's low sunspot numbers. It rises quickly after
+   sunrise and decays slowly after sunset, and is then **anchored to live
    ionosondes**: it's scaled by how far the nearest ionosonde (within 1500 km)
    differs from the model right now, or by the worldwide median when none is close.
    The anchor fades over the first hours of the outlook.
@@ -223,11 +224,11 @@ you and records how the model rated each one at that moment. After a few days th
 Propagation tab shows how often the model agreed, for example "of 1,400 real paths
 heard near you, the model rated 71% fair or good". The check uses data the app has
 already fetched, so it adds no PSKReporter traffic, and the log stores only bands,
-counts, ratings and the 4-character grid squares at each end of the rated paths
-(no callsigns). It stays on your install and holds about a month (10 MB) before
+counts, ratings, your 4-character grid square and the ones at each end of the
+rated paths (no callsigns). It stays on your install and holds about a month (10 MB) before
 dropping its older half; **Download the log** saves it if you'd like to send it in
 to help tune the model. The note covers the current model only, and for a while
-also shows how the model before 1.7.0 did.
+also shows how the previous model did.
 
 Treat it as a guide to when and where to listen. It doesn't know about noise at
 either end, antennas, power, sporadic-E, or flares and storms that haven't happened

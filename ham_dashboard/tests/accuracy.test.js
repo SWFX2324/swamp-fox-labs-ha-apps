@@ -34,8 +34,10 @@ test('a check rates real long paths and counts nearby monitors', () => {
   assert.doesNotMatch(JSON.stringify(r), /DL1AA|K6RX|W6LOC/, 'no callsigns stored');
   assert.deepEqual(r.bands['20m'].sample, ['DM13JO31', 'DM04PM95'], 'grids at both ends, for replay');
   assert.equal(r.model, A.MODEL);
+  assert.equal(r.qth, 'DM14', 'the station grid, so a move shows in the log');
   assert.ok(A.isCurrent(r));
-  assert.ok(!A.isCurrent({ t: r.t, bands: {} }), 'records from before 1.7.0 are the old model');
+  assert.ok(!A.isCurrent({ t: r.t, model: 2, bands: {} }), '1.7 records are the previous model');
+  assert.equal(A.modelOf({ t: r.t, bands: {} }), 1, 'records from before 1.7.0 are model 1');
 });
 
 test('summary: share of real paths the model rated fair or good', () => {
